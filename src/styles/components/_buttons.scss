@@ -1,0 +1,87 @@
+.btn {
+  @include button-reset;
+  @include flex-center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-lg;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-full;
+  transition: all $transition-base;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  
+  @include respond-to(sm) {
+    padding: $spacing-md $spacing-xl;
+    font-size: $font-size-base;
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width $transition-slow, height $transition-slow;
+  }
+  
+  &:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  svg {
+    position: relative;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    
+    @include respond-to(sm) {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  span {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.btn-primary {
+  background: $gradient-primary;
+  color: $color-light;
+  box-shadow: $shadow-lg, $shadow-glow;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-2xl, $shadow-glow-strong;
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary {
+  background: transparent;
+  color: $color-text-primary;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur($glass-blur);
+  
+  &:hover {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.15);
+    transform: translateY(-2px);
+    box-shadow: $shadow-glow;
+  }
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+}

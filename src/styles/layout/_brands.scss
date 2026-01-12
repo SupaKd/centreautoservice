@@ -1,0 +1,39 @@
+.brands {
+    padding: $spacing-2xl $spacing-md;
+    text-align: center;
+    background: $color-dark;
+  }
+  
+  .brands-title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-xl;
+    color: $color-text-secondary;
+  }
+  
+  .brands-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacing-md;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .brand-item {
+    padding: $spacing-sm $spacing-lg;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: $radius-full;
+    transition: all $transition-base;
+    
+    &:hover {
+      color: $color-light;
+      border-color: $color-primary;
+      background: rgba($color-primary, 0.15);
+      transform: scale(1.05);
+    }
+  }

@@ -1,0 +1,184 @@
+.services {
+  padding: $spacing-2xl $spacing-md;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    $color-dark 0%,
+    $color-dark-secondary 100%
+  );
+  
+  @include respond-to(md) {
+    padding: $spacing-3xl $spacing-md;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background: radial-gradient(
+      circle at center,
+      rgba($color-primary, 0.05) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+  
+  @include respond-to(sm) {
+    gap: $spacing-lg;
+    margin-top: $spacing-xl;
+  }
+  
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: $spacing-2xl;
+  }
+  
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-xl;
+  }
+}
+
+.service-card {
+  position: relative;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: $color-dark-tertiary;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all $transition-base;
+  animation: fadeInUp 0.6s ease-out backwards;
+  
+  @include respond-to(md) {
+    border-radius: $radius-2xl;
+  }
+  
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba($color-primary, 0.5);
+    box-shadow: $shadow-2xl, $shadow-glow-strong;
+    
+    .service-card-image img {
+      transform: scale(1.1);
+    }
+    
+    .service-card-overlay {
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba($color-primary-dark, 0.9) 100%
+      );
+    }
+  }
+  
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.1}s;
+    }
+  }
+}
+
+.service-card-image {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  
+  @include respond-to(sm) {
+    height: 200px;
+  }
+  
+  @include respond-to(md) {
+    height: 220px;
+  }
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-slow;
+  }
+}
+
+.service-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba($color-dark, 0.8) 100%
+  );
+  transition: all $transition-base;
+}
+
+.service-card-content {
+  padding: $spacing-md;
+  
+  @include respond-to(sm) {
+    padding: $spacing-lg;
+  }
+  
+  @include respond-to(md) {
+    padding: $spacing-xl;
+  }
+}
+
+.service-icon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  background: $gradient-primary;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-sm;
+  box-shadow: $shadow-glow;
+  flex-shrink: 0;
+  
+  @include respond-to(sm) {
+    width: 56px;
+    height: 56px;
+    border-radius: $radius-xl;
+    margin-bottom: $spacing-md;
+  }
+  
+  svg {
+    color: $color-text-primary;
+    width: 24px;
+    height: 24px;
+    
+    @include respond-to(sm) {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}
+
+.service-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+  line-height: $line-height-tight;
+  
+  @include respond-to(sm) {
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+.service-description {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-relaxed;
+  
+  @include respond-to(sm) {
+    font-size: $font-size-base;
+  }
+}

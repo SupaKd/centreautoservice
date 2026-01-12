@@ -1,0 +1,21 @@
+.footer {
+    padding: $spacing-2xl $spacing-md;
+    border-top: 1px solid $glass-border;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  .footer-content {
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .footer-text {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    margin-bottom: $spacing-xs;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
